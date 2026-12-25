@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project responsive preview</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#16313a;background:#f4f6f6}*{box-sizing:border-box}body{margin:0}main{max-width:1500px;margin:auto;padding:24px}h1{font-size:2rem;margin:0 0 6px}p{margin:0 0 18px;color:#465c65}label{font-weight:600}select{display:block;margin:8px 0 24px;padding:10px;border:1px solid #b2c5c8;border-radius:9px;background:white;color:#16313a;max-width:100%;font:inherit}section{background:#fff;border:1px solid #dbe2e4;border-radius:14px;padding:16px;margin:16px 0}h2{margin:0;font-size:1.1rem}output{display:block;margin:4px 0 10px;font-size:.88rem;color:#345b62}.viewport{overflow:auto;width:100%;border:1px solid #dbe2e4;border-radius:10px;background:#f5f5f5}iframe{border:0;height:650px;display:block;background:white}a{color:#265f71}
+</style></head><body><main>
+<a href="../">Back to Campus Desk</a><h1>Responsive viewport preview</h1>
+<p>Inspect the actual deployed projects at three viewport widths. The test checks for document-level horizontal overflow; wide tables may scroll within their own containers.</p>
+<label for="project">Project</label><select id="project">
+<option value="university-student-manager">Campus Desk</option><option value="cgpa-calculator">Gradefolio</option><option value="algorithm-visualizer">AlgoLab</option><option value="c-programming-practice">C Workshop</option><option value="bachelor-mess-manager">Messmate</option>
+</select><div id="previews"></div>
+</main><script>
+const widths=[320,390,768];const root=document.querySelector('#previews');const select=document.querySelector('#project');
+function render(){
+ root.replaceChildren();
+ for(const w of widths){
+  const section=document.createElement('section'),h=document.createElement('h2'),status=document.createElement('output'),wrap=document.createElement('div'),frame=document.createElement('iframe');
+  h.textContent=w+' px viewport';status.textContent='Loading…';wrap.className='viewport';frame.title=w+' px '+select.selectedOptions[0].textContent+' preview';frame.width=String(w);
+  frame.addEventListener('load',()=>{try {const d=frame.contentDocument.documentElement;const check=()=>{const viewport=d.clientWidth,documentWidth=d.scrollWidth;status.textContent=(documentWidth<=viewport+2?'PASS':'OVERFLOW')+' — viewport '+viewport+' px, document '+documentWidth+' px';};check();if('ResizeObserver' in window)new ResizeObserver(check).observe(d);}catch{status.textContent='Could not inspect this frame.';}});
+  wrap.append(frame);section.append(h,status,wrap);root.append(section);frame.src='../../'+select.value+'/';
+ }
+}
+select.addEventListener('change',render);render();
+</script></body></html>

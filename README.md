@@ -4,6 +4,14 @@ A responsive semester planner for tracking assignments, weekly classes, examinat
 
 **[Open live demo](https://mek-khondakar.github.io/university-student-manager/)** · [GitHub profile](https://github.com/mek-khondakar)
 
+## Desktop preview
+
+![Desktop preview of Campus Desk — University Student Manager](docs/desktop-preview.jpg)
+
+Captured from the live GitHub Pages deployment in a 1348 × 926 desktop browser.
+
+A [responsive viewport preview](https://mek-khondakar.github.io/university-student-manager/docs/responsive-check.html) lets you inspect the five practice projects at 320, 390 and 768 pixel widths.
+
 ## Features
 
 - Assignment creation, completion, priority and status filtering
