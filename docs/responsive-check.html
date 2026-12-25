@@ -15,8 +15,8 @@ function render(){
  for(const w of widths){
   const section=document.createElement('section'),h=document.createElement('h2'),status=document.createElement('output'),wrap=document.createElement('div'),frame=document.createElement('iframe');
   h.textContent=w+' px viewport';status.textContent='Loading…';wrap.className='viewport';frame.title=w+' px '+select.selectedOptions[0].textContent+' preview';frame.width=String(w);
-  frame.addEventListener('load',()=>{try {const d=frame.contentDocument.documentElement;const check=()=>{const viewport=d.clientWidth,documentWidth=d.scrollWidth;status.textContent=(documentWidth<=viewport+2?'PASS':'OVERFLOW')+' — viewport '+viewport+' px, document '+documentWidth+' px';};check();if('ResizeObserver' in window)new ResizeObserver(check).observe(d);}catch{status.textContent='Could not inspect this frame.';}});
-  wrap.append(frame);section.append(h,status,wrap);root.append(section);frame.src='../../'+select.value+'/';
+  frame.addEventListener('load',()=>{try {const doc=frame.contentDocument;if(!doc||doc.URL==='about:blank'||!doc.querySelector('main'))return;const d=doc.documentElement;const check=()=>{const viewport=d.clientWidth,documentWidth=d.scrollWidth;status.textContent=(documentWidth<=viewport+2?'PASS':'OVERFLOW')+' — viewport '+viewport+' px, document '+documentWidth+' px';};check();if('ResizeObserver' in window)new ResizeObserver(check).observe(d);}catch{status.textContent='Could not inspect this frame.';}});
+  frame.src='../../'+select.value+'/';wrap.append(frame);section.append(h,status,wrap);root.append(section);
  }
 }
 select.addEventListener('change',render);render();
